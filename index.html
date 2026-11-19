@@ -421,7 +421,7 @@
   <header class="hero">
     <div>
             <h1>Stop nodding <span class="hl">along</span>.</h1>
-      <p class="lead">Paste a link to anything, or pick a topic: the news, money, science, philosophy and more. Explained builds it up from first principles, one step at a time, at your level.</p>
+      <p class="lead">Pick a topic: the news, money, science, philosophy and more. Explained builds it up from first principles, one step at a time, at your level.</p>
       <form class="waitlist" data-where="hero">
         <div class="row">
           <input type="email" name="email" placeholder="Your email" required autocomplete="email">
@@ -445,7 +445,7 @@
           <div class="swipehint" id="swipeHint">Tap a headline</div>
         </div>
       </div>
-      <div class="tryme">Paste any link in the phone, or pick one of today’s headlines.</div>
+      <div class="tryme">Pick one of today’s headlines in the phone.</div>
     </div>
   </header>
 </div>
@@ -519,7 +519,6 @@
   <h2>Good questions.</h2>
   <div class="faq">
     <details><summary>What can I learn?</summary><p>The news, money, science, philosophy, history, health, tech, the mind, society and the arts. Each subject is a puzzle of ideas, and new topics arrive without an app update. The news comes as daily stories, each built step by step in about 100 swipe cards. You get 10 free slides every day.</p></details>
-    <details><summary>Can I learn from my own links?</summary><p>Yes. Paste any article, video or paper. Explained breaks it into short steps at your level, explains every term, and connects each idea to the rest of your map.</p></details>
     <details><summary>How does it know my level?</summary><p>When you pick a topic, a 10-question quiz places you from 1 (total beginner) to 10 (expert). Every slide is written in 10 versions, so you start where you are and move up as you get things right. You can change your level anytime.</p></details>
     <details><summary>How deep does it go?</summary><p>As deep as you want. Every idea has a step under it that explains it. Swipe up to open the next step. Swipe back to return to the story.</p></details>
     <details><summary>Where do the numbers come from?</summary><p>Official data, court rulings, scientific papers, company filings and news reports. Every fact card shows its source. Green tags mean a filing or official number. Gold tags mean a news report.</p></details>
@@ -638,7 +637,7 @@
   const left = () => Math.max(0, FREE - seen.size);
   const log = where => { if (!logged.has(where)) { logged.add(where); window.fsLog && window.fsLog('lesson', { where }); } };
 
-  // Home: paste a link first. Below it, every subject. The ones we haven't built yet say so.
+  // Home: every subject. The ones we haven't built yet say so.
   const MONEY = ['finance', 'business', 'economy', 'you'];
   const DOMS = [['news', 'News', '#7F7BF0', 'all'], ['money', 'Money', '#2FB872', 'money'], ['science', 'Science', '#8BC34A'], ['philosophy', 'Philosophy', '#C27BE0'],
     ['history', 'History', '#C98A2B'], ['health', 'Health', '#F2727F'], ['tech', 'Tech', '#5B8DEF'], ['mind', 'The mind', '#35B3C4'], ['society', 'Society', '#98A2B3'], ['arts', 'The arts', '#E86FB8']];
@@ -646,13 +645,10 @@
   function renderHome() {
     story = null;
     const count = f => STORIES.filter(s => f === 'all' || MONEY.includes(s.branch)).length;
-    deck.innerHTML = `<div class="nlist home"><form class="nl-paste big" id="nlPaste"><label for="nlUrl">Paste a link to anything</label>
-        <input id="nlUrl" type="url" name="url" placeholder="An article, a post, a paper…" required><button type="submit">Explain it</button></form>
-      <div class="hm-sub">Or explore a subject</div>
+    deck.innerHTML = `<div class="nlist home"><div class="hm-sub">Explore a subject</div>
       <div class="doms">${DOMS.map(([id, name, c, f]) => `<button type="button" class="dom${f ? '' : ' soon'}" data-f="${f || ''}" ${f ? '' : 'disabled'}><i style="background:${c}"></i><b>${name}</b><span>${f ? count(f) + ' stories' : 'Coming soon'}</span></button>`).join('')}</div></div>`;
     bar.style.width = '0%'; cnt.textContent = 'Home'; back.disabled = true;
-    hint.textContent = `Paste a link, or pick a subject · ⚡ ${left()} free`;
-    deck.querySelector('#nlPaste').addEventListener('submit', e => { e.preventDefault(); explainLink(new FormData(e.target).get('url')); });
+    hint.textContent = `Pick a subject · ⚡ ${left()} free`;
     deck.querySelectorAll('.dom[data-f]:not([disabled])').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; view = 'list'; renderList(); }));
   }
   function renderList() {
